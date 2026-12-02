@@ -15,3 +15,27 @@
    ```bash
    uv run python -m telco_churn.predict
    ```
+   
+   ## Testing and Code Quality (TP04)
+
+### Install development dependencies
+```bash
+uv add --dev pytest pytest-cov ruff pre-commit
+```
+
+### Run unit tests and coverage
+```bash
+uv run python -m pytest -v
+uv run python -m pytest --cov=telco_churn --cov-report=term-missing --cov-report=xml:coverage.xml
+```
+
+### Run linter and formatter (Ruff)
+```bash
+uv run python -m ruff check --fix src/telco_churn tests
+uv run python -m ruff format src/telco_churn tests
+```
+
+### Install pre-commit hooks
+```bash
+uv run python -m pre_commit install
+```
