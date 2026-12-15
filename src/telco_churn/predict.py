@@ -21,9 +21,18 @@ def main():
 
     df = pd.read_csv("data/raw/telco.csv")
     _, remaining_df = train_test_split(df, test_size=0.4, stratify=df["Churn"], random_state=42)
-    valid_df, _ = train_test_split(remaining_df, test_size=0.5, stratify=remaining_df["Churn"], random_state=42)
+    valid_df, _ = train_test_split(
+        remaining_df, test_size=0.5, stratify=remaining_df["Churn"], random_state=42
+    )
 
-    features = ["tenure", "MonthlyCharges", "TotalCharges", "Contract", "InternetService", "PaymentMethod"]
+    features = [
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "Contract",
+        "InternetService",
+        "PaymentMethod",
+    ]
     new_customers = valid_df[features].head(5).copy()
     new_customers["TotalCharges"] = pd.to_numeric(new_customers["TotalCharges"], errors="coerce")
 

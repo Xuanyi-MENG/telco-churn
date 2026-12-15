@@ -4,8 +4,8 @@ import subprocess
 import time
 from pathlib import Path
 
-import joblib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import mlflow
@@ -49,7 +49,9 @@ def get_git_info() -> tuple[str, bool]:
         return "unknown", True
 
 
-def build_preprocessor(numeric_features: list[str], categorical_features: list[str]) -> ColumnTransformer:
+def build_preprocessor(
+    numeric_features: list[str], categorical_features: list[str]
+) -> ColumnTransformer:
     numeric_transformer = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
@@ -105,7 +107,14 @@ def main():
     for dataset in [train_df, valid_df, test_df]:
         dataset["TotalCharges"] = pd.to_numeric(dataset["TotalCharges"], errors="coerce")
 
-    features = ["tenure", "MonthlyCharges", "TotalCharges", "Contract", "InternetService", "PaymentMethod"]
+    features = [
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "Contract",
+        "InternetService",
+        "PaymentMethod",
+    ]
     numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
     categorical_features = ["Contract", "InternetService", "PaymentMethod"]
 
@@ -137,7 +146,9 @@ def main():
         },
         {
             "run_name": "random-forest-n100-depth8",
-            "classifier": RandomForestClassifier(n_estimators=100, max_depth=8, random_state=split_seed),
+            "classifier": RandomForestClassifier(
+                n_estimators=100, max_depth=8, random_state=split_seed
+            ),
             "hyperparams": {"n_estimators": 100, "max_depth": 8},
         },
     ]
@@ -146,8 +157,6 @@ def main():
     reports_dir.mkdir(parents=True, exist_ok=True)
 
     results = []
-    best_ap = -1.0
-    best_candidate_info = None
 
     for item in candidates:
         run_name = item["run_name"]
@@ -247,7 +256,9 @@ def main():
                 )
                 model_uri = model_info.model_uri
 
-            print(f"Run ID: {run.info.run_id} | val_average_precision={val_ap:.4f} | val_f1={val_f1:.4f}")
+            print(
+                f"Run ID: {run.info.run_id} | val_average_precision={val_ap:.4f} | val_f1={val_f1:.4f}"
+            )
             if model_uri:
                 print(f"Logged Model URI: {model_uri}")
 
@@ -264,6 +275,6 @@ def main():
                 }
             )
 
+
 if __name__ == "__main__":
     main()
-
