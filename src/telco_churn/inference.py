@@ -29,7 +29,7 @@ def validate_features(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError(f"Missing required features: {missing}")
 
     cleaned = df[REQUIRED_FEATURES].copy()
-    cleaned["TotalCharges"] = cleaned["TotalCharges"].replace(r"^\s*$", pd.NA, regex=True)
+    # cleaned["TotalCharges"] = cleaned["TotalCharges"].replace(r"^\s*$", pd.NA, regex=True)
     for col in NUMERIC_FEATURES:
         cleaned[col] = pd.to_numeric(cleaned[col], errors="raise")
     return cleaned
