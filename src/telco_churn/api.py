@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,9 +17,17 @@ from telco_churn.inference import REQUIRED_FEATURES, validate_features
 
 logger = logging.getLogger(__name__)
 
-# Resolve artifact paths relative to the project root so CWD does not matter.
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SERVING_DIR = PROJECT_ROOT / "artifacts" / "serving"
+
+def _resolve_serving_dir() -> Path:
+    if env_dir := os.getenv("TELCO_SERVING_DIR"):
+        return Path(env_dir)
+    repo_candidate = Path(__file__).resolve().parents[2] / "artifacts" / "serving"
+    if repo_candidate.is_dir():
+        return repo_candidate
+    return Path.cwd() / "artifacts" / "serving"
+
+
+SERVING_DIR = _resolve_serving_dir()
 PIPELINE_PATH = SERVING_DIR / "pipeline.joblib"
 MODEL_INFO_PATH = SERVING_DIR / "model_info.json"
 
