@@ -39,4 +39,3 @@ def predict_batch(pipeline: Pipeline, df: pd.DataFrame):
     """Validates input features and returns predicted class labels."""
     validated_df = validate_features(df)
     return pipeline.predict(validated_df)
-
