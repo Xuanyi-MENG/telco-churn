@@ -13,3 +13,4 @@ mlflow.db
 mlflow.db-*
 mlartifacts/
 mlruns/
+artifacts/

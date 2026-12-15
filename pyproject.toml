@@ -8,11 +8,13 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.165.0",
     "matplotlib>=3.11.2",
     "mlflow>=3,<4",
     "pandas>=3.1.1",
     "scikit-learn>=1.9.1",
     "sqlalchemy<2.0.36",
+    "uvicorn>=0.54.0",
 ]
 
 [project.scripts]
@@ -24,6 +26,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pip-audit>=2.10.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
