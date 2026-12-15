@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   quality:
-    name: Lint, Format & Test
+    name: Lint, Format, Test & Audit
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,3 +35,27 @@ jobs:
 
       - name: Run Pytest
         run: uv run --locked pytest -q
+
+      - name: Run dependency audit
+        run: uv run --locked pip-audit
+
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Gitleaks
+        run: |
+          GITLEAKS_VERSION="8.21.2"
+          GITLEAKS_SHA256="23295d6219422645a9a9b9575d3861e61329502364262f7024184031097d2252"
+          curl -sSfL "https://https://github.com/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o gitleaks.tar.gz
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo mv gitleaks /usr/local/bin/
+          rm gitleaks.tar.gz
+
+      - name: Run Gitleaks directory scan
+        run: gitleaks dir --redact --exit-code 1 .
