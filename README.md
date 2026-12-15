@@ -1,5 +1,5 @@
 # telco-churn
-## TP03 閳?Experiment Tracking & Model Registry (MLflow)
+## TP03 闁?Experiment Tracking & Model Registry (MLflow)
 
 1. **Start the local MLflow Tracking Server** (Terminal 1):
    ```bash
