@@ -89,13 +89,14 @@ jobs:
 
       - name: Run container and verify endpoints
         run: |
-          docker run -d --name telco-api-test -p 127.0.0.1:8001:8000 telco-churn-api:tp06
+          BASE_URL="http://localhost:8001"
+          docker run -d --name telco-api-test -p 8001:8000 telco-churn-api:tp06
           trap "docker rm -f telco-api-test" EXIT
           sleep 3
-          curl -fsS http://127.0.0 | grep '"status":"ok"'
-          PRED_RESP=$(curl -fsS -X POST http://127.0.0 -H "Content-Type: application/json" --data-binary @examples/customer.json)
+          curl -fsS "${BASE_URL}/health" | grep '"status":"ok"'
+          PRED_RESP=$(curl -fsS -X POST "${BASE_URL}/predict" -H "Content-Type: application/json" --data-binary @examples/customer.json)
           echo "Container /predict response: ${PRED_RESP}"
           python3 -c "import json; d=json.loads('''${PRED_RESP}'''); assert d['model_version']==1 and abs(d['churn_probability']-0.54)<=1e-6"
-          STATUS_422=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0 -H "Content-Type: application/json" -d '{"tenure":12,"MonthlyCharges":69.9,"TotalCharges":820.0,"InternetService":"Fiber optic","PaymentMethod":"Electronic check"}')
+          STATUS_422=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${BASE_URL}/predict" -H "Content-Type: application/json" -d '{"tenure":12,"MonthlyCharges":69.9,"TotalCharges":820.0,"InternetService":"Fiber optic","PaymentMethod":"Electronic check"}')
           echo "Missing field HTTP status: ${STATUS_422}"
           test "${STATUS_422}" = "422"
