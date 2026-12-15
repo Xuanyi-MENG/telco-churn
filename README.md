@@ -1,5 +1,5 @@
 # telco-churn
-## TP03 闁?Experiment Tracking & Model Registry (MLflow)
+## TP03 闂?Experiment Tracking & Model Registry (MLflow)
 
 1. **Start the local MLflow Tracking Server** (Terminal 1):
    ```bash
@@ -50,7 +50,7 @@ uv run --locked python scripts/export_serving_bundle.py
 ```
 
 ### 2. Run the FastAPI Service Locally
-Start the API server on `http://127.0.0.1:8000`:
+Start the API server on `http://localhost:8001:8000`:
 
 ```bash
 uv run --locked uvicorn telco_churn.api:app --host 127.0.0.1 --port 8000
